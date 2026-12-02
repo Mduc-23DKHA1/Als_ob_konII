@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deutsch B1-B2: Irreale Vergleichssätze (als ob / als)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .highlight-grammar {
+      background-color: #fef08a;
+      color: #854d0e;
+      font-weight: 600;
+      padding: 0 4px;
+      border-radius: 4px;
+      border-bottom: 2px solid #eab308;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header & Global Progress Bar -->
+  <header class="bg-gradient-to-r from-indigo-700 via-blue-700 to-indigo-800 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-amber-400 text-indigo-950 rounded-full">Trình độ B1–B2</span>
+            <span class="text-indigo-200 text-xs font-medium">Ngữ pháp chuyên sâu</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1">
+            Irreale Vergleichssätze <span class="text-amber-300 font-semibold">(als ob / als)</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-indigo-100 italic mt-0.5">
+            „Du tust ja so, <strong>als ob</strong> ich keine Ahnung <strong>hätte</strong>.“
+          </p>
+        </div>
+
+        <!-- Score & Reset Controls -->
+        <div class="flex items-center gap-3 self-start sm:self-center">
+          <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl px-3.5 py-2 flex items-center gap-2">
+            <span class="text-amber-300 text-lg">★</span>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-indigo-200 font-semibold leading-none">Điểm XP</div>
+              <div id="xp-display" class="text-lg font-extrabold leading-tight">0 XP</div>
+            </div>
+          </div>
+          <button id="btn-open-reset" class="bg-white/15 hover:bg-white/25 active:scale-95 transition text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl border border-white/20 flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Làm lại
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3.5">
+        <div class="flex justify-between text-xs text-indigo-100 mb-1 font-medium">
+          <span>Tiến độ hoàn thành bài tập</span>
+          <span id="progress-text">0 / 46 câu (0%)</span>
+        </div>
+        <div class="w-full bg-indigo-950/50 rounded-full h-2.5 overflow-hidden">
+          <div id="progress-bar" class="bg-gradient-to-r from-amber-300 to-emerald-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white border-b border-slate-200 sticky top-[132px] sm:top-[124px] z-20 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 py-2.5 flex gap-2 overflow-x-auto no-scrollbar">
+      <button data-tab="grammar" class="tab-btn active whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+        <span>📘</span> 1. Ngữ pháp
+      </button>
+      <button data-tab="mc" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+        <span>✅</span> 2. Trắc nghiệm <span id="badge-mc" class="text-xs px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700">0/15</span>
+      </button>
+      <button data-tab="reading" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+        <span>📖</span> 3. Đọc hiểu <span id="badge-reading" class="text-xs px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700">0/16</span>
+      </button>
+      <button data-tab="transform" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+        <span>✍️</span> 4. Tự luận <span id="badge-transform" class="text-xs px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700">0/15</span>
+      </button>
+      <button data-tab="writing" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+        <span>📝</span> 5. Luyện viết (3 đề)
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: GRAMMATIK ==================== -->
+    <section id="tab-grammar" class="tab-content fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl font-bold text-indigo-900">1. Tổng quan & Công thức cấu tạo</h2>
+            <p class="text-sm text-slate-600 mt-0.5">Dùng để diễn tả sự so sánh <strong>không có thật</strong> ở hiện tại hoặc quá khứ (nghĩa: <em>„như thể là...“</em>).</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="toggle-examples" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
+              👁️ Ẩn/Hiện ví dụ
+            </button>
+            <button id="toggle-tips" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+              💡 Mẹo tránh lỗi sai
+            </button>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-indigo-50 text-indigo-950">
+                <th class="p-3.5 font-bold border-b border-slate-200">Dạng cấu trúc</th>
+                <th class="p-3.5 font-bold border-b border-slate-200">Vị trí động từ (Konjunktiv II)</th>
+                <th class="p-3.5 font-bold border-b border-slate-200 grammar-example">Ví dụ minh họa</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-semibold text-indigo-700">Dạng chuẩn<br><span class="text-xs font-normal text-slate-500">(als ob / als wenn)</span></td>
+                <td class="p-3.5">
+                  <code class="bg-slate-100 px-2 py-1 rounded text-indigo-800 font-semibold">..., als ob + S + ... + V(KII)</code>
+                  <p class="text-xs text-slate-500 mt-1">Động từ chia KII đứng ở <strong>cuối mệnh đề phụ</strong>.</p>
+                </td>
+                <td class="p-3.5 grammar-example">
+                  <p class="font-medium text-slate-800">Du tust ja so, <strong>als ob</strong> ich keine Ahnung <strong>hätte</strong>.</p>
+                  <p class="text-xs text-slate-500">Bạn làm như thể tôi chẳng biết gì vậy.</p>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-semibold text-emerald-700">Dạng rút gọn<br><span class="text-xs font-normal text-slate-500">(chỉ dùng „als“)</span></td>
+                <td class="p-3.5">
+                  <code class="bg-slate-100 px-2 py-1 rounded text-emerald-800 font-semibold">..., als + V(KII) + S + ...</code>
+                  <p class="text-xs text-slate-500 mt-1">Bỏ <em>ob/wenn</em>, đảo động từ KII lên <strong>ngay sau „als“</strong>.</p>
+                </td>
+                <td class="p-3.5 grammar-example">
+                  <p class="font-medium text-slate-800">Du tust ja so, <strong>als hätte</strong> ich keine Ahnung.</p>
+                  <p class="text-xs text-slate-500">Nghĩa hoàn toàn giống dạng chuẩn, văn phong gọn & cao cấp hơn (B2).</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tips Box (Toggleable) -->
+        <div id="grammar-tips" class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-950 space-y-2">
+          <h3 class="font-bold flex items-center gap-1.5 text-amber-900">⚠️ 4 Lỗi sai kinh điển cần tránh:</h3>
+          <ul class="list-disc pl-5 space-y-1 text-amber-900">
+            <li><strong>Nhầm vị trí động từ:</strong> Sau <code>als ob</code> động từ ở <em>cuối câu</em>, nhưng sau <code>als</code> (rút gọn) động từ đứng <em>ngay sau als</em> (Sai: <em>als er wäre müde</em> → Đúng: <em>als wäre er müde</em>).</li>
+            <li><strong>Quên lùi về Konjunktiv II:</strong> Trong văn viết B1–B2, luôn dùng KII (<em>wäre, hätte, würde...</em>) thay vì hiện tại thường (Indikativ).</li>
+            <li><strong>Nhầm trợ động từ quá khứ (haben/sein):</strong> Các động từ chỉ sự di chuyển/thay đổi trạng thái (<em>gehen, kommen, aufwachsen, einschlafen, passieren</em>) phải dùng <strong>wäre + Partizip II</strong>, không dùng <em>hätte</em>.</li>
+            <li><strong>Vị trí Partizip II trong dạng rút gọn:</strong> Với thì quá khứ rút gọn: <code>als + hätte/wäre + S + ... + Partizip II</code> (VD: <em>als hätte er nichts gehört</em>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tenses Card -->
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+          <h3 class="text-lg font-bold text-indigo-900 mb-3 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm font-extrabold">A</span>
+            Konjunktiv II Hiện tại (Gegenwart)
+          </h3>
+          <p class="text-xs text-slate-500 mb-3">Dùng khi hành động giả định xảy ra <strong>cùng lúc</strong> với mệnh đề chính.</p>
+          <ul class="space-y-2.5 text-sm">
+            <li class="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+              <strong class="text-indigo-700">sein → wäre / haben → hätte:</strong>
+              <div class="grammar-example text-slate-700 mt-1">Er redet, als ob er der Chef <strong>wäre</strong>.</div>
+            </li>
+            <li class="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+              <strong class="text-indigo-700">Modalverben (könnte, müsste, dürfte, wollte, sollte):</strong>
+              <div class="grammar-example text-slate-700 mt-1">Sie tut so, als ob sie alles allein <strong>machen könnte</strong>.</div>
+            </li>
+            <li class="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+              <strong class="text-indigo-700">Động từ thường (würde + Infinitiv):</strong>
+              <div class="grammar-example text-slate-700 mt-1">Es klingt, als ob er die Wahrheit <strong>sagen würde</strong>.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+          <h3 class="text-lg font-bold text-emerald-900 mb-3 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-extrabold">B</span>
+            Konjunktiv II Quá khứ (Vergangenheit)
+          </h3>
+          <p class="text-xs text-slate-500 mb-3">Dùng khi hành động giả định đã xảy ra <strong>trước</strong> mệnh đề chính.</p>
+          <ul class="space-y-2.5 text-sm">
+            <li class="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+              <strong class="text-emerald-700">Với haben: Partizip II + hätte (ở cuối):</strong>
+              <div class="grammar-example text-slate-700 mt-1">Sie sieht müde aus, als ob sie nicht <strong>geschlafen hätte</strong>.</div>
+            </li>
+            <li class="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+              <strong class="text-emerald-700">Với sein: Partizip II + wäre (ở cuối):</strong>
+              <div class="grammar-example text-slate-700 mt-1">Er spricht Deutsch, als ob er in Wien <strong>aufgewachsen wäre</strong>.</div>
+            </li>
+            <li class="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+              <strong class="text-emerald-700">Dạng rút gọn quá khứ:</strong>
+              <div class="grammar-example text-slate-700 mt-1">Er spricht Deutsch, <strong>als wäre</strong> er in Wien <strong>aufgewachsen</strong>.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Common Main Clause Verbs -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <h3 class="text-lg font-bold text-indigo-900 mb-3">2. Các động từ & cụm từ hay gặp ở mệnh đề chính</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+          <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-100">
+            <div class="font-bold text-indigo-800">so tun / sich verhalten</div>
+            <div class="text-xs text-slate-600">làm bộ, giả vờ / cư xử như thể</div>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-100">
+            <div class="font-bold text-indigo-800">aussehen / wirken</div>
+            <div class="text-xs text-slate-600">trông có vẻ như thể</div>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-100">
+            <div class="font-bold text-indigo-800">klingen / sich anhören</div>
+            <div class="text-xs text-slate-600">nghe có vẻ như thể</div>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-100">
+            <div class="font-bold text-indigo-800">sich fühlen</div>
+            <div class="text-xs text-slate-600">cảm thấy như thể</div>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-100">
+            <div class="font-bold text-indigo-800">es kommt mir (so) vor</div>
+            <div class="text-xs text-slate-600">tôi có cảm giác như thể</div>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-100">
+            <div class="font-bold text-indigo-800">es scheint / es riecht / es schmeckt</div>
+            <div class="text-xs text-slate-600">có vẻ như / có mùi như / có vị như</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MULTIPLE CHOICE (15 Qs) ==================== -->
+    <section id="tab-mc" class="tab-content hidden fade-in space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-indigo-900">Trắc nghiệm chuyên sâu (15 câu)</h2>
+          <p class="text-sm text-slate-600">Chọn đáp án đúng nhất. Mỗi câu đúng được <strong>+10 XP</strong> kèm giải thích ngữ pháp chi tiết.</p>
+        </div>
+        <div id="mc-score-pill" class="text-sm font-bold px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 self-start sm:self-center">
+          Đúng: 0 / 15
+        </div>
+      </div>
+      <div id="mc-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: READING (2 LONG TEXTS) ==================== -->
+    <section id="tab-reading" class="tab-content hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-indigo-900">Đọc hiểu chuyên sâu (2 bài đọc B1–B2)</h2>
+          <p class="text-sm text-slate-600">Đọc kỹ ngữ cảnh và trả lời câu hỏi Đúng/Sai (Richtig/Falsch) cùng câu hỏi Trắc nghiệm.</p>
+        </div>
+        <button id="toggle-highlight-reading" class="px-4 py-2 rounded-xl text-sm font-semibold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition self-start sm:self-center">
+          ✨ Làm nổi bật cấu trúc als ob / als
+        </button>
+      </div>
+      <div id="reading-container" class="space-y-8"></div>
+    </section>
+
+    <!-- ==================== TAB 4: TRANSFORMATION & FILL-IN (15 Qs) ==================== -->
+    <section id="tab-transform" class="tab-content hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <h2 class="text-xl font-bold text-indigo-900">Tự luận & Biến đổi câu (15 câu)</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Nhập đáp án tiếng Đức vào ô trống rồi nhấn <strong>Kiểm tra</strong>. Hệ thống chấm điểm linh hoạt (bỏ qua khoảng trắng thừa và dấu chấm cuối câu).
+        </p>
+      </div>
+
+      <!-- Part A -->
+      <div class="space-y-3">
+        <h3 class="text-lg font-bold text-indigo-800 px-1">Phần A: Chia động từ trong ngoặc ở Konjunktiv II (8 câu)</h3>
+        <div id="transform-part-a" class="space-y-3"></div>
+      </div>
+
+      <!-- Part B -->
+      <div class="space-y-3 pt-2">
+        <h3 class="text-lg font-bold text-emerald-800 px-1">Phần B: Biến đổi câu & Nối câu với „als ob / als“ (7 câu)</h3>
+        <div id="transform-part-b" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: WRITING (3 PROMPTS) ==================== -->
+    <section id="tab-writing" class="tab-content hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <h2 class="text-xl font-bold text-indigo-900">Luyện viết đoạn văn (Schreiben – 3 đề bài B1/B2)</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Chọn một đề bài bên dưới, viết đoạn văn bằng tiếng Đức (khuyến nghị 60–100 từ), tự kiểm tra theo Checklist và đối chiếu với bài mẫu B2.
+        </p>
+      </div>
+      <div id="writing-container" class="space-y-6"></div>
+    </section>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm()) -->
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Làm lại toàn bộ bài tập?</h3>
+      <p class="text-sm text-slate-600">Điểm XP, tiến độ và các đáp án bạn đã chọn sẽ được đặt lại về 0.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btn-cancel-reset" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Hủy</button>
+        <button id="btn-confirm-reset" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">Đồng ý làm lại</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200 mt-8">
+    Ứng dụng luyện ngữ pháp tiếng Đức B1–B2 • Irreale Vergleichssätze (als ob / als wenn / als + Konjunktiv II)
+  </footer>
+
+  <script>
+    // ==================== DATA ====================
+
+    // 15 Multiple Choice Questions
+    const mcQuestions = [
+      {
+        id: "mc1",
+        q: "Du schaust mich an, als ob du mich nicht ________.",
+        options: ["kennst", "kennen würdest", "gekannt hast", "kanntest"],
+        answer: 1,
+        exp: "Sau 'als ob' phải dùng Konjunktiv II ở cuối câu. Với động từ thường 'kennen', dùng dạng 'würde + Infinitiv' → 'kennen würdest'."
+      },
+      {
+        id: "mc2",
+        q: "Er spricht so gut Deutsch, als ________ er in Berlin aufgewachsen.",
+        options: ["ob wäre", "hätte", "wäre", "würde"],
+        answer: 2,
+        exp: "Đây là dạng rút gọn với 'als' (động từ đảo lên ngay sau 'als'). Động từ 'aufwachsen' (lớn lên) chỉ sự phát triển nên đi với trợ động từ 'sein' → 'wäre'."
+      },
+      {
+        id: "mc3",
+        q: "Es riecht in der Küche so, als ob jemand frischen Kuchen ________.",
+        options: ["gebacken hätte", "backen würde", "gebacken hat", "backt"],
+        answer: 0,
+        exp: "Mùi bánh nướng cho thấy hành động nướng bánh đã xảy ra trước đó (quá khứ). Dùng KII quá khứ: Partizip II + hätte → 'gebacken hätte'."
+      },
+      {
+        id: "mc4",
+        q: "Sie tut immer so, ________ sie überhaupt keine Zeit hätte.",
+        options: ["als", "wie", "obwohl", "als ob"],
+        answer: 3,
+        exp: "Động từ 'hätte' đứng ở cuối mệnh đề phụ nên ta phải dùng liên từ 'als ob' (hoặc 'als wenn'), không thể dùng 'als' rút gọn."
+      },
+      {
+        id: "mc5",
+        q: "Mein Hund schaut mich an, als ________ er jedes Wort verstehen.",
+        options: ["ob würde", "würde", "hätte", "wäre"],
+        answer: 1,
+        exp: "Dạng rút gọn không có 'ob': 'als + würde + Chủ ngữ + ... + Infinitiv' → 'als würde er jedes Wort verstehen'."
+      },
+      {
+        id: "mc6",
+        q: "Du tust ja so, als ________ ich keine Ahnung davon!",
+        options: ["ob hätte", "hätte", "wäre", "hast"],
+        answer: 1,
+        exp: "Dạng rút gọn của câu mẫu 'als ob ich keine Ahnung hätte' là 'als hätte ich keine Ahnung'."
+      },
+      {
+        id: "mc7",
+        q: "Es kommt mir so vor, als ob die Zeit heute viel langsamer ________.",
+        options: ["vergeht", "vergehen würde", "vergangen ist", "verging"],
+        answer: 1,
+        exp: "Cụm 'es kommt mir so vor' (tôi cảm thấy như thể) đi với 'als ob + KII'. Với 'vergehen' ở hiện tại, dùng 'vergehen würde'."
+      },
+      {
+        id: "mc8",
+        q: "Er sieht sehr blass aus, als ob er tagelang nicht ________.",
+        options: ["geschlafen hätte", "geschlafen wäre", "schlafen würde", "geschlafen hat"],
+        answer: 0,
+        exp: "Hành động không ngủ kéo dài trước thời điểm hiện tại (quá khứ). 'schlafen' đi với 'haben' → 'geschlafen hätte'."
+      },
+      {
+        id: "mc9",
+        q: "Die Kinder lachen, als ________ sie gerade ein großes Geschenk bekommen.",
+        options: ["wären", "würden", "hätten", "ob hätten"],
+        answer: 2,
+        exp: "Dạng rút gọn 'als' ở thì quá khứ: 'bekommen' đi với trợ động từ 'haben' → 'als hätten sie ... bekommen'."
+      },
+      {
+        id: "mc10",
+        q: "Sie redet über Paris, als ob sie schon zehnmal dort ________.",
+        options: ["gewesen hätte", "gewesen wäre", "sein würde", "war"],
+        answer: 1,
+        exp: "Động từ 'sein' ở KII quá khứ là 'gewesen wäre' (Partizip II của sein là gewesen, đi với trợ động từ sein)."
+      },
+      {
+        id: "mc11",
+        q: "Es klingt am Telefon so, als ________ du erkältet.",
+        options: ["wärst", "ob wärst", "hättest", "bist"],
+        answer: 0,
+        exp: "Dạng rút gọn với 'als' + động từ KII ngay sau đó. Chủ ngữ 'du' với 'sein' chia ở KII là 'wärst' (hoặc 'wärest')."
+      },
+      {
+        id: "mc12",
+        q: "Er gibt so viel Geld aus, als ob er im Lotto ________.",
+        options: ["gewinnen würde", "gewonnen wäre", "gewonnen hätte", "gewonnen hat"],
+        answer: 2,
+        exp: "Anh ta tiêu tiền như thể ĐÃ trúng số rồi → KII quá khứ. 'gewinnen' đi với 'haben' → 'gewonnen hätte'."
+      },
+      {
+        id: "mc13",
+        q: "Nach dem langen Urlaub fühle ich mich, als ________ ich neu geboren.",
+        options: ["hätte", "würde", "ob wäre", "wäre"],
+        answer: 3,
+        exp: "Cụm bị động trạng thái 'neu geboren sein' (như được sinh ra lần nữa). Dạng rút gọn dùng 'als wäre ich neu geboren'."
+      },
+      {
+        id: "mc14",
+        q: "Der neue Chef tut so, als ob er alle Probleme sofort ________.",
+        options: ["lösen kann", "lösen könnte", "gelöst hätte", "lösen konnte"],
+        answer: 1,
+        exp: "Động từ khuyết thiếu 'können' ở Konjunktiv II là 'könnte' → 'lösen könnte' (như thể có thể giải quyết ngay lập tức)."
+      },
+      {
+        id: "mc15",
+        q: "Es schien mir, als ________ niemand meinen Witz verstanden.",
+        options: ["hätte", "wäre", "würde", "ob hätte"],
+        answer: 0,
+        exp: "Dạng rút gọn ở thì quá khứ: 'verstehen' đi với 'haben', chủ ngữ 'niemand' (ngôi thứ 3 số ít) → 'als hätte niemand ... verstanden'."
+      }
+    ];
+
+    // 2 Long Reading Passages
+    const readingPassages = [
+      {
+        id: "r1",
+        title: "Bài đọc 1: Ein seltsamer Abend im Restaurant",
+        level: "B1+",
+        text: `Gestern Abend war ich mit meinem alten Schulfreund Lukas in einem schicken italienischen Restaurant. Eigentlich hatte ich mich sehr auf das Treffen gefreut, aber Lukas verhielt sich den ganzen Abend über extrem seltsam. Schon beim Betreten des Lokals tat er so, <span class="hl-target">als ob er der Besitzer des Restaurants wäre</span>. Er begrüßte den Oberkellner lautstark und bestellte den teuersten Wein, <span class="hl-target">als spielte Geld für ihn überhaupt keine Rolle</span>. Dabei weiß ich genau, dass er gerade erst seinen Job verloren hat. Als das Essen kam, probierte er einen Bissen und verzog das Gesicht, <span class="hl-target">als hätte er noch nie etwas so Schlechtes gegessen</span>. Mir war das furchtbar peinlich. Es kam mir so vor, <span class="hl-target">als würden alle anderen Gäste im Saal uns anstarren</span> und über uns flüstern. Als ich ihn vorsichtig fragte, ob alles in Ordnung sei, lachte er nur nervös und redete weiter, <span class="hl-target">als ob er meine Frage gar nicht gehört hätte</span>. Am Ende des Abends gab er ein riesiges Trinkgeld und verabschiedete sich so schnell, <span class="hl-target">als wäre er auf der Flucht</span>.`,
+        rfQuestions: [
+          { id: "r1_rf1", q: "Lukas ist tatsächlich der Besitzer des italienischen Restaurants.", ans: false, exp: "Sai (Falsch). Anh ấy chỉ giả vờ ('tat er so, als ob... wäre'), thực tế anh ấy mới mất việc." },
+          { id: "r1_rf2", q: "Lukas hat vor Kurzem seine Arbeitsstelle verloren.", ans: true, exp: "Đúng (Richtig). Trong bài có câu: 'dass er gerade erst seinen Job verloren hat'." },
+          { id: "r1_rf3", q: "Der Erzähler hat sich während des Essens sehr wohlgefühlt.", ans: false, exp: "Sai (Falsch). Người kể cảm thấy vô cùng xấu hổ ('Mir war das furchtbar peinlich')." },
+          { id: "r1_rf4", q: "Lukas hat auf die vorsichtige Frage des Erzählers ehrlich geantwortet.", ans: false, exp: "Sai (Falsch). Anh ấy chỉ cười gượng và nói tiếp như thể chưa hề nghe thấy câu hỏi." },
+          { id: "r1_rf5", q: "Am Ende hat Lukas viel Trinkgeld gegeben.", ans: true, exp: "Đúng (Richtig). Trong bài: 'gab er ein riesiges Trinkgeld'." }
+        ],
+        mcQuestions: [
+          {
+            id: "r1_mc1",
+            q: "Warum wunderte sich der Erzähler über den teuren Wein?",
+            options: ["Weil Lukas keinen Alkohol trinkt.", "Weil Lukas eigentlich kein festes Einkommen mehr hat.", "Weil der Wein schlecht schmeckte."],
+            ans: 1,
+            exp: "Lukas mới mất việc nhưng lại gọi rượu đắt nhất như thể tiền không thành vấn đề."
+          },
+          {
+            id: "r1_mc2",
+            q: "Was bedeutet: „Es kam mir so vor, als würden alle anderen Gäste uns anstarren“?",
+            options: ["Alle Gäste haben wirklich böse geschaut.", "Der Erzähler hatte dieses unangenehme Gefühl, auch wenn es vielleicht nicht stimmte.", "Die Gäste wollten Lukas begrüßen."],
+            ans: 1,
+            exp: "Cấu trúc 'es kommt mir so vor, als...' diễn tả cảm giác chủ quan (chưa chắc có thật) của người kể."
+          },
+          {
+            id: "r1_mc3",
+            q: "Wie verabschiedete sich Lukas am Ende?",
+            options: ["Sehr langsam und entspannt.", "Sehr eilig und plötzlich.", "Ohne die Rechnung zu bezahlen."],
+            ans: 1,
+            exp: "'verabschiedete sich so schnell, als wäre er auf der Flucht' = chào tạm biệt vội vã như thể đang chạy trốn."
+          }
+        ]
+      },
+      {
+        id: "r2",
+        title: "Bài đọc 2: Der neue Kollege im Büro",
+        level: "B2",
+        text: `Seit Montag haben wir einen neuen Kollegen in unserer Marketingabteilung, Herrn Weber. Schon am ersten Tag fiel er allen auf. In der Morgenbesprechung unterbrach er ständig unsere Teamleiterin und erklärte uns unsere eigenen Projekte, <span class="hl-target">als ob wir überhaupt keine Ahnung von unserer Arbeit hätten</span>. Er spricht mit einer solchen Selbstsicherheit, <span class="hl-target">als hätte er das ganze Unternehmen persönlich aufgebaut</span>. Wenn man ihm einen gut gemeinten Rat gibt, lächelt er nur mitleidig, <span class="hl-target">als ob man ein kleines Kind wäre</span>. Gestern Nachmittag stürzte plötzlich das gesamte Computersystem ab. Alle waren gestresst, nur Herr Weber lehnte sich entspannt zurück, <span class="hl-target">als ginge ihn das Problem gar nichts an</span>. Doch als unsere Chefin das Büro betrat, sprang er sofort auf und tippte wild auf seiner Tastatur herum, <span class="hl-target">als würde er gerade die wichtigste Präsentation des Jahres retten</span>. Meine Kollegin Lisa und ich schauten uns nur an – wir fühlen uns im Moment so, <span class="hl-target">als ob wir in einer schlechten Komödie mitspielen würden</span>.`,
+        rfQuestions: [
+          { id: "r2_rf1", q: "Herr Weber arbeitet schon seit mehreren Jahren in der Marketingabteilung.", ans: false, exp: "Sai (Falsch). Anh ấy mới bắt đầu làm việc từ thứ Hai ('Seit Montag haben wir einen neuen Kollegen')." },
+          { id: "r2_rf2", q: "In der Besprechung hat Herr Weber die Teamleiterin oft unterbrochen.", ans: true, exp: "Đúng (Richtig). Trong bài: 'unterbrach er ständig unsere Teamleiterin'." },
+          { id: "r2_rf3", q: "Herr Weber nimmt Ratschläge von seinen Kollegen sehr dankbar an.", ans: false, exp: "Sai (Falsch). Anh ấy chỉ cười thương hại như thể đồng nghiệp là trẻ con." },
+          { id: "r2_rf4", q: "Als das Computersystem abstürzte, half Herr Weber sofort beim Lösen des Problems.", ans: false, exp: "Sai (Falsch). Anh ấy ngả lưng thư giãn như thể chẳng liên quan, chỉ khi sếp vào mới giả vờ gõ phím." },
+          { id: "r2_rf5", q: "Der Erzähler und Lisa finden die Situation im Büro ziemlich absurd.", ans: true, exp: "Đúng (Richtig). Họ cảm thấy như đang đóng trong một bộ phim hài dở tệ." }
+        ],
+        mcQuestions: [
+          {
+            id: "r2_mc1",
+            q: "Wie wirkt Herr Weber in der Morgenbesprechung auf seine Kollegen?",
+            options: ["Bescheiden und schüchtern.", "Besserwisserisch und arrogant.", "Hilfsbereit und geduldig."],
+            ans: 1,
+            exp: "Ông ấy ngắt lời trưởng nhóm và giảng giải như thể đồng nghiệp không biết gì → tỏ ra biết tuốt (besserwisserisch) và kiêu ngạo."
+          },
+          {
+            id: "r2_mc2",
+            q: "Warum tippte Herr Weber plötzlich wild auf seiner Tastatur?",
+            options: ["Weil er das System reparieren konnte.", "Weil die Chefin ins Büro kam und er fleißig wirken wollte.", "Weil er eine wichtige E-Mail bekam."],
+            ans: 1,
+            exp: "Ngay khi sếp bước vào ('als unsere Chefin das Büro betrat'), anh ta giả vờ gõ phím như thể đang cứu bài thuyết trình."
+          },
+          {
+            id: "r2_mc3",
+            q: "Welche Grammatikform ist „als ginge ihn das Problem gar nichts an“?",
+            options: ["Dạng chuẩn với als ob ở quá khứ.", "Dạng rút gọn với als + Konjunktiv II hiện tại của động từ tách 'angehen'.", "Câu điều kiện loại 1."],
+            ans: 1,
+            exp: "'ginge' là KII của 'gehen' (trong động từ tách 'angehen' → tiền tố 'an' đứng cuối câu)."
+          }
+        ]
+      }
+    ];
+
+    // 15 Transformation / Fill-in Questions
+    const transformPartA = [
+      { id: "ta1", prompt: "Er tut so, als ob er kein Geld ________. (haben)", answers: ["hätte"], hint: "KII hiện tại của 'haben' (ngôi er)." },
+      { id: "ta2", prompt: "Du siehst aus, als ob du sehr müde ________. (sein)", answers: ["wärst", "wärest"], hint: "KII hiện tại của 'sein' (ngôi du)." },
+      { id: "ta3", prompt: "Sie redet mit mir, als ob sie mich nicht ________. (verstehen – dùng würde)", answers: ["verstehen würde"], hint: "Dạng 'Infinitiv + würde' ở cuối câu." },
+      { id: "ta4", prompt: "Er lacht, als ob er einen tollen Witz ________. (hören – Quá khứ)", answers: ["gehört hätte"], hint: "KII quá khứ: Partizip II của hören + hätte." },
+      { id: "ta5", prompt: "Es sieht so aus, als ob es heute Nacht ________. (schneien – Quá khứ)", answers: ["geschneit hätte"], hint: "'schneien' đi với 'haben' → Partizip II + hätte." },
+      { id: "ta6", prompt: "Sie spricht Spanisch, als ob sie in Madrid ________. (aufwachsen – Quá khứ)", answers: ["aufgewachsen wäre"], hint: "'aufwachsen' đi với 'sein' → aufgewachsen + wäre." },
+      { id: "ta7", prompt: "Mein Nachbar tut so, als ob er alles ________. (wissen)", answers: ["wüsste"], hint: "KII đặc biệt của 'wissen' là 'wüsste'." },
+      { id: "ta8", prompt: "Es klingt, als ob du das Problem leicht ________. (lösen können – Hiện tại)", answers: ["lösen könntest"], hint: "Infinitiv + KII của 'können' (ngôi du: könntest)." }
+    ];
+
+    const transformPartB = [
+      {
+        id: "tb1",
+        instruction: "Chuyển sang dạng rút gọn với „als“:",
+        source: "Du tust ja so, als ob ich keine Ahnung hätte.",
+        prefix: "Du tust ja so, ",
+        answers: ["als hätte ich keine Ahnung"],
+        hint: "Bỏ 'ob', đưa 'hätte' lên ngay sau 'als'."
+      },
+      {
+        id: "tb2",
+        instruction: "Chuyển sang dạng rút gọn với „als“:",
+        source: "Er verhält sich, als ob er der König wäre.",
+        prefix: "Er verhält sich, ",
+        answers: ["als wäre er der König"],
+        hint: "als + wäre + er + der König."
+      },
+      {
+        id: "tb3",
+        instruction: "Chuyển sang dạng chuẩn với „als ob“:",
+        source: "Sie sieht aus, als hätte sie die ganze Nacht nicht geschlafen.",
+        prefix: "Sie sieht aus, ",
+        answers: ["als ob sie die ganze Nacht nicht geschlafen hätte"],
+        hint: "Đưa 'hätte' xuống cuối câu sau 'geschlafen'."
+      },
+      {
+        id: "tb4",
+        instruction: "Nối 2 câu dùng „als ob“ (Hiện tại):",
+        source: "Er gibt viel Geld aus. (Aber er ist kein Millionär.)",
+        prefix: "Er gibt viel Geld aus, ",
+        answers: ["als ob er ein Millionär wäre", "als ob er Millionär wäre"],
+        hint: "als ob er (ein) Millionär wäre."
+      },
+      {
+        id: "tb5",
+        instruction: "Nối 2 câu dùng dạng rút gọn „als“ (Hiện tại):",
+        source: "Sie spricht sehr laut. (Aber wir sind nicht schwerhörig.)",
+        prefix: "Sie spricht sehr laut, ",
+        answers: ["als wären wir schwerhörig"],
+        hint: "als + wären + wir + schwerhörig."
+      },
+      {
+        id: "tb6",
+        instruction: "Nối 2 câu dùng „als ob“ (Quá khứ):",
+        source: "Die Straße ist ganz nass. (Es hat vielleicht geregnet.)",
+        prefix: "Die Straße ist ganz nass, ",
+        answers: ["als ob es geregnet hätte"],
+        hint: "als ob + es + geregnet + hätte."
+      },
+      {
+        id: "tb7",
+        instruction: "Chuyển sang dạng rút gọn với „als“:",
+        source: "Es kommt mir vor, als ob die Zeit stehen bleiben würde.",
+        prefix: "Es kommt mir vor, ",
+        answers: ["als würde die Zeit stehen bleiben", "als würde die Zeit stehenbleiben"],
+        hint: "Đưa 'würde' lên ngay sau 'als', giữ 'stehen bleiben' ở cuối."
+      }
+    ];
+
+    // 3 Writing Prompts
+    const writingPrompts = [
+      {
+        id: "w1",
+        title: "Đề 1: Der Besserwisser (Người bạn hay giả vờ biết tuốt)",
+        desc: "Hãy viết một đoạn văn (60–100 từ) kể về một người bạn hoặc đồng nghiệp luôn tỏ ra biết mọi thứ. Sử dụng ít nhất 2 câu 'als ob', 1 câu rút gọn 'als' và 1 câu ở thì quá khứ KII.",
+        sampleDE: `Mein Bekannter Tim ist ein typischer Besserwisser. Egal über welches Thema wir sprechen, er tut immer so, als ob er ein weltbekannter Experte wäre. Gestern haben wir über Kochen geredet, und er gab mir Tipps, als hätte er jahrelang in einem Sterne-Restaurant gearbeitet. Dabei kann er nicht einmal Nudeln richtig kochen! Wenn jemand ihm widerspricht, lächelt er nur überlegen, als ob die anderen überhaupt keine Ahnung hätten. Manchmal habe ich wirklich das Gefühl, als würde er sich selbst glauben.`,
+        sampleVI: `Người quen của tôi là Tim là một kẻ biết tuốt điển hình. Bất kể chúng tôi nói về chủ đề gì, anh ta luôn làm như thể mình là một chuyên gia nổi tiếng thế giới vậy. Hôm qua chúng tôi nói về nấu ăn, và anh ta cho tôi lời khuyên như thể đã làm việc nhiều năm trong một nhà hàng gắn sao Michelin. Trong khi đó anh ta thậm chí còn chẳng nấu nổi mì ống cho ra hồn! Khi ai đó phản bác, anh ta chỉ cười khẩy ra vẻ bề trên, như thể những người khác chẳng biết gì cả. Đôi khi tôi thực sự có cảm giác như thể anh ta tự tin vào lời mình nói luôn vậy.`
+      },
+      {
+        id: "w2",
+        title: "Đề 2: Ein katastrophaler Urlaubstag (Một ngày nghỉ thảm họa)",
+        desc: "Mô tả một ngày đi chơi/du lịch gặp thời tiết tệ hại hoặc nhiều sự cố liên tiếp. Hãy dùng các cấu trúc 'es sah so aus, als ob...', 'ich fühlte mich, als...' để diễn tả cảm xúc.",
+        sampleDE: `Unser Ausflug ans Meer war leider eine totale Katastrophe. Schon am Morgen war der Himmel so dunkel, als ob es mitten in der Nacht wäre. Kaum waren wir am Strand angekommen, begann ein heftiger Sturm. Der Wind war so stark, als wollte er uns einfach wegwehen. Wir rannten zurück zum Hotel und waren völlig durchnässt, als wären wir mit unseren Kleidern ins Meer gesprungen. Im Hotelrestaurant war das Essen kalt und schmeckte so, als ob der Koch das Salz komplett vergessen hätte.`,
+        sampleVI: `Chuyến đi biển của chúng tôi tiếc thay lại là một thảm họa hoàn toàn. Ngay từ sáng sớm bầu trời đã tối sầm như thể đang giữa đêm vậy. Vừa mới đặt chân đến bãi biển thì một cơn bão lớn ập đến. Gió mạnh đến mức như thể muốn thổi bay chúng tôi đi. Chúng tôi chạy vội về khách sạn và ướt sũng như thể vừa mặc nguyên quần áo nhảy xuống biển. Ở nhà hàng khách sạn, đồ ăn thì nguội ngắt và có vị như thể đầu bếp đã quên sạch muối vậy.`
+      },
+      {
+        id: "w3",
+        title: "Đề 3: Ein seltsamer Traum (Một giấc mơ kỳ lạ)",
+        desc: "Kể lại một giấc mơ kỳ lạ hoặc sống động như thật mà bạn từng trải qua. Hãy kết hợp cả Konjunktiv II hiện tại và quá khứ.",
+        sampleDE: `Letzte Nacht hatte ich einen extrem realistischen Traum. Ich stand plötzlich mitten in einer riesigen, fremden Stadt, aber alles kam mir so vertraut vor, als ob ich schon mein ganzes Leben dort gewohnt hätte. Die Menschen auf der Straße schwebten über dem Boden, als gäbe es keine Schwerkraft. Ich versuchte, jemanden nach dem Weg zu fragen, doch niemand reagierte, als ob ich völlig unsichtbar wäre. Als ich morgens aufwachte, war mein Herzschlag so schnell, als wäre ich gerade einen Marathon gelaufen.`,
+        sampleVI: `Đêm qua tôi đã có một giấc mơ chân thực đến cực độ. Tôi đột nhiên đứng giữa một thành phố khổng lồ xa lạ, nhưng mọi thứ lại quen thuộc đến mức như thể tôi đã sống cả đời ở đó vậy. Mọi người trên phố bay lơ lửng trên mặt đất như thể không có trọng lực. Tôi cố hỏi đường ai đó nhưng chẳng ai phản ứng, như thể tôi hoàn toàn tàng hình vậy. Khi tỉnh dậy vào buổi sáng, tim tôi đập nhanh như thể tôi vừa mới chạy xong một giải marathon.`
+      }
+    ];
+
+    // ==================== STATE ====================
+    const TOTAL_ITEMS = mcQuestions.length + 16 + transformPartA.length + transformPartB.length; // 15 + 16 + 15 = 46
+    let state = {
+      xp: 0,
+      solved: {}, // key: questionId -> boolean (true if correct)
+      mcAnswered: {},
+      readingAnswered: {},
+      transformAnswered: {},
+      highlightActive: false
+    };
+
+    // ==================== HELPERS ====================
+    function normalizeText(str) {
+      return str
+        .trim()
+        .replace(/[.!?]+$/, "")
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+    }
+
+    function updateGlobalStats() {
+      const solvedCount = Object.values(state.solved).filter(Boolean).length;
+      const pct = Math.round((solvedCount / TOTAL_ITEMS) * 100);
+      document.getElementById("xp-display").textContent = `${state.xp} XP`;
+      document.getElementById("progress-text").textContent = `${solvedCount} / ${TOTAL_ITEMS} câu (${pct}%)`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+
+      // Update Tab Badges
+      const mcCorrect = mcQuestions.filter(q => state.solved[q.id]).length;
+      document.getElementById("badge-mc").textContent = `${mcCorrect}/15`;
+      document.getElementById("mc-score-pill").textContent = `Đúng: ${mcCorrect} / 15`;
+
+      let readCorrect = 0;
+      readingPassages.forEach(p => {
+        p.rfQuestions.forEach(q => { if (state.solved[q.id]) readCorrect++; });
+        p.mcQuestions.forEach(q => { if (state.solved[q.id]) readCorrect++; });
+      });
+      document.getElementById("badge-reading").textContent = `${readCorrect}/16`;
+
+      const transCorrect = [...transformPartA, ...transformPartB].filter(q => state.solved[q.id]).length;
+      document.getElementById("badge-transform").textContent = `${transCorrect}/15`;
+    }
+
+    function recordAnswer(id, isCorrect) {
+      if (isCorrect && !state.solved[id]) {
+        state.solved[id] = true;
+        state.xp += 10;
+      }
+      updateGlobalStats();
+    }
+
+    // ==================== RENDER TAB 2: MULTIPLE CHOICE ====================
+    function renderMC() {
+      const container = document.getElementById("mc-container");
+      container.innerHTML = "";
+      mcQuestions.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-5";
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="shrink-0 w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 font-bold text-xs flex items-center justify-center mt-0.5">${idx + 1}</span>
+            <div class="flex-1">
+              <p class="font-semibold text-slate-800 text-base">${item.q}</p>
+              <div class="grid sm:grid-cols-2 gap-2.5 mt-3.5" id="opts-${item.id}">
+                ${item.options.map((opt, oIdx) => `
+                  <button data-qid="${item.id}" data-oidx="${oIdx}" class="mc-opt-btn text-left px-4 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition text-sm font-medium text-slate-700">
+                    <span class="font-bold text-indigo-600 mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `).join("")}
+              </div>
+              <div id="fb-${item.id}" class="hidden mt-3 p-3.5 rounded-xl text-sm"></div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".mc-opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.qid;
+          const oIdx = parseInt(btn.dataset.oidx, 10);
+          const item = mcQuestions.find(q => q.id === qid);
+          const isCorrect = oIdx === item.answer;
+
+          // Style buttons
+          const group = document.getElementById(`opts-${qid}`).querySelectorAll("button");
+          group.forEach((b, i) => {
+            b.classList.remove("border-emerald-500", "bg-emerald-50", "text-emerald-900", "border-rose-500", "bg-rose-50", "text-rose-900");
+            if (i === oIdx) {
+              b.classList.add(isCorrect ? "border-emerald-500" : "border-rose-500", isCorrect ? "bg-emerald-50" : "bg-rose-50", isCorrect ? "text-emerald-900" : "text-rose-900");
+            }
+          });
+
+          const fb = document.getElementById(`fb-${qid}`);
+          fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-900", "border-emerald-200", "bg-rose-50", "text-rose-900", "border-rose-200");
+          fb.classList.add("border", isCorrect ? "bg-emerald-50" : "bg-rose-50", isCorrect ? "text-emerald-900" : "text-rose-900", isCorrect ? "border-emerald-200" : "border-rose-200");
+          fb.innerHTML = `<strong>${isCorrect ? "✅ Chính xác! (+10 XP)" : "❌ Chưa đúng, thử lại nhé!"}</strong><p class="mt-1 text-xs sm:text-sm">${isCorrect ? item.exp : "Gợi ý: Kiểm tra lại vị trí động từ sau als/als ob và thì của hành động."}</p>`;
+
+          if (isCorrect) recordAnswer(qid, true);
+        });
+      });
+    }
+
+    // ==================== RENDER TAB 3: READING ====================
+    function renderReading() {
+      const container = document.getElementById("reading-container");
+      container.innerHTML = "";
+
+      readingPassages.forEach(p => {
+        const box = document.createElement("div");
+        box.className = "bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden";
+
+        const rfHTML = p.rfQuestions.map((q, i) => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <p class="text-sm font-medium text-slate-800"><span class="font-bold text-indigo-700">${i + 1}.</span> ${q.q}</p>
+              <div class="flex gap-2 shrink-0">
+                <button data-rid="${q.id}" data-val="true" class="rf-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white hover:bg-indigo-50 transition">Richtig</button>
+                <button data-rid="${q.id}" data-val="false" class="rf-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white hover:bg-indigo-50 transition">Falsch</button>
+              </div>
+            </div>
+            <div id="fb-${q.id}" class="hidden text-xs p-2.5 rounded-lg"></div>
+          </div>
+        `).join("");
+
+        const mcHTML = p.mcQuestions.map((q, i) => `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <p class="text-sm font-semibold text-slate-800"><span class="font-bold text-emerald-700">Câu ${i + 1}:</span> ${q.q}</p>
+            <div class="space-y-1.5" id="ropts-${q.id}">
+              ${q.options.map((opt, oIdx) => `
+                <button data-rmcid="${q.id}" data-oidx="${oIdx}" class="rmc-btn w-full text-left px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:border-indigo-400 text-xs sm:text-sm transition">
+                  <strong class="text-indigo-600 mr-1">${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+                </button>
+              `).join("")}
+            </div>
+            <div id="fb-${q.id}" class="hidden text-xs p-2.5 rounded-lg"></div>
+          </div>
+        `).join("");
+
+        box.innerHTML = `
+          <div class="bg-indigo-50/70 border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
+            <h3 class="font-bold text-indigo-950 text-base sm:text-lg">${p.title}</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">${p.level}</span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-6">
+            <div class="p-4 sm:p-5 rounded-xl bg-amber-50/40 border border-amber-200/70 leading-relaxed text-slate-800 text-sm sm:text-base">
+              ${p.text}
+            </div>
+            <div class="space-y-3">
+              <h4 class="font-bold text-indigo-900 text-sm uppercase tracking-wider">Phần 1: Richtig oder Falsch? (5 câu)</h4>
+              ${rfHTML}
+            </div>
+            <div class="space-y-3">
+              <h4 class="font-bold text-emerald-900 text-sm uppercase tracking-wider">Phần 2: Trắc nghiệm đọc hiểu (3 câu)</h4>
+              ${mcHTML}
+            </div>
+          </div>
+        `;
+        container.appendChild(box);
+      });
+
+      // Attach Richtig/Falsch events
+      container.querySelectorAll(".rf-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.rid;
+          const chosen = btn.dataset.val === "true";
+          let qObj = null;
+          readingPassages.forEach(p => {
+            const f = p.rfQuestions.find(x => x.id === id);
+            if (f) qObj = f;
+          });
+          const isCorrect = chosen === qObj.ans;
+          const fb = document.getElementById(`fb-${id}`);
+          fb.classList.remove("hidden", "bg-emerald-100", "text-emerald-900", "bg-rose-100", "text-rose-900");
+          fb.classList.add(isCorrect ? "bg-emerald-100" : "bg-rose-100", isCorrect ? "text-emerald-900" : "text-rose-900");
+          fb.innerHTML = `<strong>${isCorrect ? "✅ Chính xác! (+10 XP)" : "❌ Chưa đúng!"}</strong> ${qObj.exp}`;
+          if (isCorrect) recordAnswer(id, true);
+        });
+      });
+
+      // Attach Reading MC events
+      container.querySelectorAll(".rmc-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.rmcid;
+          const chosen = parseInt(btn.dataset.oidx, 10);
+          let qObj = null;
+          readingPassages.forEach(p => {
+            const f = p.mcQuestions.find(x => x.id === id);
+            if (f) qObj = f;
+          });
+          const isCorrect = chosen === qObj.ans;
+          const fb = document.getElementById(`fb-${id}`);
+          fb.classList.remove("hidden", "bg-emerald-100", "text-emerald-900", "bg-rose-100", "text-rose-900");
+          fb.classList.add(isCorrect ? "bg-emerald-100" : "bg-rose-100", isCorrect ? "text-emerald-900" : "text-rose-900");
+          fb.innerHTML = `<strong>${isCorrect ? "✅ Chính xác! (+10 XP)" : "❌ Chưa đúng, đọc kỹ lại đoạn văn nhé!"}</strong> ${isCorrect ? qObj.exp : ""}`;
+          if (isCorrect) recordAnswer(id, true);
+        });
+      });
+    }
+
+    // ==================== RENDER TAB 4: TRANSFORMATION ====================
+    function renderTransform() {
+      const partAEl = document.getElementById("transform-part-a");
+      const partBEl = document.getElementById("transform-part-b");
+      partAEl.innerHTML = "";
+      partBEl.innerHTML = "";
+
+      transformPartA.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3";
+        div.innerHTML = `
+          <p class="text-sm sm:text-base font-medium text-slate-800"><span class="font-bold text-indigo-700 mr-1">${idx + 1}.</span> ${item.prompt}</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="in-${item.id}" type="text" placeholder="Nhập dạng đúng của động từ..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+            <div class="flex gap-2">
+              <button data-check="${item.id}" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">Kiểm tra</button>
+              <button data-hint="${item.id}" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">Gợi ý</button>
+              <button data-sol="${item.id}" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Đáp án</button>
+            </div>
+          </div>
+          <div id="fb-${item.id}" class="hidden text-xs sm:text-sm p-3 rounded-xl"></div>
+        `;
+        partAEl.appendChild(div);
+      });
+
+      transformPartB.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-2.5";
+        div.innerHTML = `
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">${idx + 9}. ${item.instruction}</div>
+          <p class="text-sm sm:text-base font-semibold text-slate-800 bg-slate-50 p-3 rounded-xl border border-slate-200">${item.source}</p>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <span class="text-sm font-medium text-slate-700 shrink-0">→ ${item.prefix}</span>
+            <input id="in-${item.id}" type="text" placeholder="Viết tiếp mệnh đề..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button data-check="${item.id}" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition">Kiểm tra</button>
+            <button data-hint="${item.id}" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">Gợi ý</button>
+            <button data-sol="${item.id}" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Đáp án mẫu</button>
+          </div>
+          <div id="fb-${item.id}" class="hidden text-xs sm:text-sm p-3 rounded-xl"></div>
+        `;
+        partBEl.appendChild(div);
+      });
+
+      const allTrans = [...transformPartA, ...transformPartB];
+
+      document.querySelectorAll("[data-check]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.check;
+          const item = allTrans.find(x => x.id === id);
+          const val = normalizeText(document.getElementById(`in-${id}`).value);
+          const isCorrect = item.answers.some(a => normalizeText(a) === val);
+          const fb = document.getElementById(`fb-${id}`);
+          fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-900", "bg-rose-50", "text-rose-900", "bg-amber-50", "text-amber-900");
+          if (isCorrect) {
+            fb.classList.add("bg-emerald-50", "text-emerald-900");
+            fb.innerHTML = `✅ <strong>Chính xác! (+10 XP)</strong> Đáp án chuẩn: <em>${item.answers[0]}</em>`;
+            recordAnswer(id, true);
+          } else {
+            fb.classList.add("bg-rose-50", "text-rose-900");
+            fb.innerHTML = `❌ <strong>Chưa chính xác.</strong> Kiểm tra lại chính tả, dấu Umlaut (ä, ö, ü) hoặc vị trí động từ nhé!`;
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-hint]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.hint;
+          const item = allTrans.find(x => x.id === id);
+          const fb = document.getElementById(`fb-${id}`);
+          fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-900", "bg-rose-50", "text-rose-900");
+          fb.classList.add("bg-amber-50", "text-amber-900");
+          fb.innerHTML = `💡 <strong>Gợi ý:</strong> ${item.hint}`;
+        });
+      });
+
+      document.querySelectorAll("[data-sol]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.sol;
+          const item = allTrans.find(x => x.id === id);
+          const fb = document.getElementById(`fb-${id}`);
+          fb.classList.remove("hidden", "bg-rose-50", "text-rose-900", "bg-amber-50", "text-amber-900");
+          fb.classList.add("bg-emerald-50", "text-emerald-900");
+          fb.innerHTML = `🔑 <strong>Đáp án mẫu:</strong> <code>${item.answers[0]}</code>`;
+        });
+      });
+    }
+
+    // ==================== RENDER TAB 5: WRITING ====================
+    function renderWriting() {
+      const container = document.getElementById("writing-container");
+      container.innerHTML = "";
+
+      writingPrompts.forEach(w => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4";
+        card.innerHTML = `
+          <div>
+            <h3 class="text-lg font-bold text-indigo-900">${w.title}</h3>
+            <p class="text-sm text-slate-600 mt-1">${w.desc}</p>
+          </div>
+          <div>
+            <textarea id="ta-${w.id}" rows="5" placeholder="Viết đoạn văn tiếng Đức của bạn tại đây..." class="w-full p-3.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm leading-relaxed"></textarea>
+            <div class="flex justify-between items-center mt-1.5 text-xs text-slate-500">
+              <span>Mục tiêu: 60–100 từ</span>
+              <span id="wc-${w.id}" class="font-semibold text-indigo-700">0 từ</span>
+            </div>
+          </div>
+          <!-- Self-check Checklist -->
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Checklist tự kiểm tra:</div>
+            <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer">
+              <input type="checkbox" class="rounded text-indigo-600" /> Đã dùng ít nhất 2 câu dạng chuẩn với <strong>als ob</strong> (động từ ở cuối).
+            </label>
+            <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer">
+              <input type="checkbox" class="rounded text-indigo-600" /> Đã dùng ít nhất 1 câu dạng rút gọn với <strong>als</strong> (đảo động từ ngay sau als).
+            </label>
+            <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer">
+              <input type="checkbox" class="rounded text-indigo-600" /> Đã dùng ít nhất 1 câu <strong>Konjunktiv II quá khứ</strong> (hätte/wäre + Partizip II).
+            </label>
+          </div>
+          <div>
+            <button data-sample="${w.id}" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition">
+              📄 Xem bài mẫu B2 (Musterlösung) & Bản dịch
+            </button>
+            <div id="sample-${w.id}" class="hidden mt-3 p-4 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-3 text-sm">
+              <div>
+                <div class="text-xs font-bold uppercase text-indigo-800 mb-1">Musterlösung (Deutsch B2):</div>
+                <p class="text-slate-800 leading-relaxed">${w.sampleDE}</p>
+              </div>
+              <div class="border-t border-indigo-200 pt-2.5">
+                <div class="text-xs font-bold uppercase text-slate-500 mb-1">Bản dịch tiếng Việt:</div>
+                <p class="text-slate-600 leading-relaxed italic">${w.sampleVI}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+
+        // Word counter
+        const ta = card.querySelector(`#ta-${w.id}`);
+        const wc = card.querySelector(`#wc-${w.id}`);
+        ta.addEventListener("input", () => {
+          const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+          wc.textContent = `${words} từ`;
+        });
+
+        // Toggle sample
+        card.querySelector(`[data-sample="${w.id}"]`).addEventListener("click", () => {
+          document.getElementById(`sample-${w.id}`).classList.toggle("hidden");
+        });
+      });
+    }
+
+    // ==================== TAB NAVIGATION & GLOBAL CONTROLS ====================
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".tab-content").forEach(sec => sec.classList.add("hidden"));
+        document.getElementById(`tab-${target}`).classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Grammar Toggles
+    document.getElementById("toggle-examples").addEventListener("click", () => {
+      document.querySelectorAll(".grammar-example").forEach(el => el.classList.toggle("hidden"));
+    });
+    document.getElementById("toggle-tips").addEventListener("click", () => {
+      document.getElementById("grammar-tips").classList.toggle("hidden");
+    });
+
+    // Reading Highlight Toggle
+    document.getElementById("toggle-highlight-reading").addEventListener("click", (e) => {
+      state.highlightActive = !state.highlightActive;
+      document.querySelectorAll(".hl-target").forEach(el => {
+        el.classList.toggle("highlight-grammar", state.highlightActive);
+      });
+      e.target.textContent = state.highlightActive
+        ? "✨ Tắt làm nổi bật cấu trúc"
+        : "✨ Làm nổi bật cấu trúc als ob / als";
+    });
+
+    // Reset Modal Logic
+    const resetModal = document.getElementById("reset-modal");
+    document.getElementById("btn-open-reset").addEventListener("click", () => {
+      resetModal.classList.remove("hidden");
+      resetModal.classList.add("flex");
+    });
+    document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+      resetModal.classList.add("hidden");
+      resetModal.classList.remove("flex");
+    });
+    document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+      state = { xp: 0, solved: {}, mcAnswered: {}, readingAnswered: {}, transformAnswered: {}, highlightActive: false };
+      renderMC();
+      renderReading();
+      renderTransform();
+      renderWriting();
+      updateGlobalStats();
+      resetModal.classList.add("hidden");
+      resetModal.classList.remove("flex");
+    });
+
+    // Initialize App
+    renderMC();
+    renderReading();
+    renderTransform();
+    renderWriting();
+    updateGlobalStats();
+  </script>
+</body>
+</html>
